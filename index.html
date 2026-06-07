@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // Premium Sales KPI Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Canvas Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <div class="brand-name">NEXUS<span>// SALES</span></div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="receipt"></i>
+                    <span>Transactions</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bot"></i>
+                    <span>AI Console</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="simulator-panel">
+                <div class="panel-header">
+                    <i data-lucide="activity" class="text-neon-cyan"></i>
+                    <span>LIVE SIMULATOR</span>
+                </div>
+                <p>Stream real-time global sales to watch charts & KPIs animate dynamically.</p>
+                <button id="toggle-simulator-btn" class="btn btn-neon-cyan">
+                    <i data-lucide="play"></i>
+                    <span>Start Stream</span>
+                </button>
+            </div>
+
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <div class="status-text">
+                    <div class="status-title">System Online</div>
+                    <div class="status-desc">v2.4 // Safe Mode</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-greet">
+                    <h1>SALES PERFORMANCE ENGINE</h1>
+                    <p>Real-time analytics and transaction intelligence console.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-badge">
+                        <i data-lucide="calendar"></i>
+                        <span id="current-date">05 Jun 2026</span>
+                    </div>
+                    <button id="open-modal-btn" class="btn btn-primary">
+                        <i data-lucide="plus-circle"></i>
+                        <span>Record Sale</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- KPI Card 1: Total Revenue -->
+                <div class="kpi-card card-neon-blue">
+                    <div class="kpi-header">
+                        <span class="kpi-title">TOTAL REVENUE</span>
+                        <div class="kpi-icon-box"><i data-lucide="dollar-sign"></i></div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-currency">$</span>
+                        <span class="kpi-value" id="kpi-revenue">142,380</span>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="trend trend-up">
+                            <i data-lucide="trending-up"></i> +12.4%
+                        </span>
+                        <span class="kpi-subtext">vs last 30 days</span>
+                    </div>
+                </div>
+
+                <!-- KPI Card 2: Average Order Value -->
+                <div class="kpi-card card-neon-emerald">
+                    <div class="kpi-header">
+                        <span class="kpi-title">AVG ORDER VALUE</span>
+                        <div class="kpi-icon-box"><i data-lucide="shopping-bag"></i></div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-currency">$</span>
+                        <span class="kpi-value" id="kpi-aov">342.50</span>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="trend trend-up">
+                            <i data-lucide="trending-up"></i> +4.8%
+                        </span>
+                        <span class="kpi-subtext">vs last 30 days</span>
+                    </div>
+                </div>
+
+                <!-- KPI Card 3: Conversion Rate -->
+                <div class="kpi-card card-neon-rose">
+                    <div class="kpi-header">
+                        <span class="kpi-title">CONVERSION RATE</span>
+                        <div class="kpi-icon-box"><i data-lucide="percent"></i></div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-value" id="kpi-conversion">2.84</span>
+                        <span class="kpi-currency">%</span>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="trend trend-down">
+                            <i data-lucide="trending-down"></i> -0.2%
+                        </span>
+                        <span class="kpi-subtext">vs last 30 days</span>
+                    </div>
+                </div>
+
+                <!-- KPI Card 4: Sales Target -->
+                <div class="kpi-card card-neon-violet radial-kpi">
+                    <div class="radial-container">
+                        <svg class="radial-svg" viewBox="0 0 100 100">
+                            <circle class="radial-bg" cx="50" cy="50" r="40"></circle>
+                            <circle class="radial-progress" cx="50" cy="50" r="40" id="goal-progress-circle"></circle>
+                        </svg>
+                        <div class="radial-inner">
+                            <span id="goal-percentage">71%</span>
+                            <span class="radial-label">Target</span>
+                        </div>
+                    </div>
+                    <div class="radial-text">
+                        <span class="kpi-title">SALES GOAL</span>
+                        <span class="target-details"><strong id="current-goal-sales">71</strong> / <span id="target-goal-sales">100</span> sales</span>
+                    </div>
+                </div>
+
+                <!-- Main Chart Card -->
+                <div class="dashboard-card main-chart-card col-span-3">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3>Revenue Trend & Forecast</h3>
+                            <span class="tag-live" id="chart-live-indicator">
+                                <span class="pulse-dot"></span>
+                                Live Feed
+                            </span>
+                        </div>
+                        <div class="chart-controls">
+                            <button class="chart-tab active" data-period="7">7 Days</button>
+                            <button class="chart-tab" data-period="30">30 Days</button>
+                            <button class="chart-tab" data-period="90">90 Days</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="revenue-trend-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- AI Insights Console -->
+                <div class="dashboard-card ai-console-card">
+                    <div class="card-header">
+                        <div class="title-with-icon">
+                            <i data-lucide="bot" class="text-neon-violet"></i>
+                            <h3>NEXUS AI Analyst</h3>
+                        </div>
+                        <span class="tag-status">Active</span>
+                    </div>
+                    <div class="console-body" id="console-logs">
+                        <div class="console-log">
+                            <span class="log-time">[13:04:13]</span>
+                            <span class="log-text system">System Boot Successful. AI Core online.</span>
+                        </div>
+                        <div class="console-log">
+                            <span class="log-time">[13:04:14]</span>
+                            <span class="log-text info">Analyzing transaction histories for patterns...</span>
+                        </div>
+                        <div class="console-log">
+                            <span class="log-time">[13:04:15]</span>
+                            <span class="log-text success">Insight: North America Region sales peak at 18:00 UTC.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distribution Chart -->
+                <div class="dashboard-card distribution-card">
+                    <div class="card-header">
+                        <h3>Geographic Share</h3>
+                    </div>
+                    <div class="chart-wrapper doughnut-wrapper">
+                        <canvas id="region-share-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sales Transactions List -->
+                <div class="dashboard-card transactions-card col-span-3">
+                    <div class="card-header stack-mobile">
+                        <h3>Recent Transmissions</h3>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="table-search" placeholder="Search product or region...">
+                            </div>
+                            <select id="category-filter" class="select-input">
+                                <option value="ALL">All Categories</option>
+                                <option value="SaaS">SaaS Platform</option>
+                                <option value="Hardware">Hardware Suite</option>
+                                <option value="Consulting">Consulting Svcs</option>
+                                <option value="Enterprise">Enterprise License</option>
+                            </select>
+                            <button id="reset-filters" class="btn btn-icon">
+                                <i data-lucide="rotate-ccw"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Product / Client</th>
+                                    <th>Category</th>
+                                    <th>Region</th>
+                                    <th class="text-right">Amount</th>
+                                    <th class="text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-tbody">
+                                <!-- Populated dynamically by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="table-showing-text">Showing 5 of 24 transactions</span>
+                        <div class="pagination-controls">
+                            <button class="btn btn-sm btn-icon" id="prev-page"><i data-lucide="chevron-left"></i></button>
+                            <span class="page-indicator" id="page-num">1 / 5</span>
+                            <button class="btn btn-sm btn-icon" id="next-page"><i data-lucide="chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Transaction Modal Drawer (Slide Out) -->
+    <div class="drawer-overlay" id="add-sale-overlay"></div>
+    <div class="drawer" id="add-sale-drawer">
+        <div class="drawer-header">
+            <h3>Record Transaction</h3>
+            <button class="close-drawer-btn" id="close-modal-btn">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <form class="drawer-form" id="add-sale-form">
+            <div class="form-group">
+                <label for="sale-client">Client / Product Name</label>
+                <div class="input-wrapper">
+                    <i data-lucide="user"></i>
+                    <input type="text" id="sale-client" placeholder="Acme Corp Enterprise License" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sale-category">Category</label>
+                    <select id="sale-category" class="select-input" required>
+                        <option value="SaaS">SaaS Platform</option>
+                        <option value="Hardware">Hardware Suite</option>
+                        <option value="Consulting">Consulting Svcs</option>
+                        <option value="Enterprise">Enterprise License</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sale-region">Region</label>
+                    <select id="sale-region" class="select-input" required>
+                        <option value="North America">North America</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Asia-Pacific">Asia-Pacific</option>
+                        <option value="Latin America">Latin America</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sale-amount">Revenue Amount (USD)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="dollar-sign"></i>
+                        <input type="number" id="sale-amount" min="1" step="0.01" placeholder="4250.00" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sale-status">Status</label>
+                    <select id="sale-status" class="select-input" required>
+                        <option value="Completed">Completed</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Refunded">Refunded</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                <i data-lucide="check-circle"></i>
+                <span>Inject Transaction</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
